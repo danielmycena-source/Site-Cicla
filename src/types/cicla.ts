@@ -1,59 +1,71 @@
-export type PublicoAlvoId = 'prefeituras' | 'empresas' | 'cooperativas';
+export type SolutionId =
+  | 'coleta-seletiva'
+  | 'contratacao-municipal'
+  | 'desenvolvimento-cooperativas'
+  | 'monitoramento-investimentos';
 
-export interface PublicoCard {
-  id: PublicoAlvoId;
-  targetId: string;
-  tag: string;
+export type AudienceProfile =
+  | 'prefeitura'
+  | 'empresa'
+  | 'instituto'
+  | 'fundacao'
+  | 'cooperativa'
+  | 'associacao'
+  | 'outro';
+
+export interface ContractableSolution {
+  id: SolutionId;
+  number: string;
   title: string;
-  hook: string;
-  painPoint: string;
-  solutionHighlight: string;
+  targetAudience: string;
+  accentColor: string;
+  bgTint: string;
+  problemsSolved: string[];
   deliverables: string[];
   ctaText: string;
-  accentColor: string;
-  bgGradient: string;
-  badge: string;
+  whatsappMessage: string;
+  preselectedProfile: AudienceProfile;
 }
 
-export interface ImpactNumber {
+export interface TargetAudienceCard {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  accentColor: string;
+  iconName: 'Building2' | 'Factory' | 'Users' | 'HeartHandshake';
+  relatedSolutions: string;
+}
+
+export interface CredentialMetric {
   id: string;
   value: string;
   label: string;
   sublabel: string;
-  iconName: 'Scale' | 'Building' | 'Users' | 'TrendingUp';
-  isPlaceholder?: boolean;
-}
-
-export interface Testimonial {
-  id: string;
-  quote: string;
-  author: string;
-  role: string;
-  organization: string;
-  category: 'Prefeitura' | 'Empresa' | 'Cooperativa';
-  isPlaceholder?: boolean;
+  iconName: 'Calendar' | 'Award' | 'Users' | 'MapPin';
 }
 
 export interface CaseStudy {
   id: string;
+  category: 'Prefeituras' | 'Empresas';
   title: string;
-  category: 'Prefeituras' | 'Empresas' | 'Cooperativas';
-  locationOrClient: string;
-  challenge: string;
-  actionTaken: string;
-  impactResult: string;
-  verifiedReference?: string;
-  isPlaceholder?: boolean;
+  clientOrProgram: string;
+  period: string;
+  contextAndProblem: string;
+  actionPerformed: string;
+  projectScale: string;
+  achievedResults: string;
+  relatedSolutions: string[];
 }
 
-export interface DiagnosisFormData {
-  nome: string;
-  email: string;
-  telefone: string;
-  organizacao: string;
-  tipoPublico: 'prefeitura' | 'empresa' | 'cooperativa' | 'outro';
-  municipioEstado: string;
-  principalDesafio: string;
+export interface AuthorizedTestimonial {
+  id: string;
+  name: string;
+  role: string;
+  organization: string;
+  photoUrl?: string;
+  authorizedQuote: string;
+  authorized: boolean;
 }
 
 export interface ODSItem {
@@ -61,7 +73,6 @@ export interface ODSItem {
   label: string;
   name: string;
   color: string;
-  targetFocus: string;
 }
 
 export interface ValorMarcaCicla {
@@ -70,7 +81,15 @@ export interface ValorMarcaCicla {
   title: string;
   description: string;
   accentColor: string;
-  practicalImpact: string;
-  odsList: ODSItem[];
+  ods: ODSItem;
 }
 
+export interface EvaluationFormData {
+  nome: string;
+  organizacao: string;
+  perfil: AudienceProfile;
+  email: string;
+  whatsapp: string;
+  principalDesafio: string;
+  consentimentoDados: boolean;
+}

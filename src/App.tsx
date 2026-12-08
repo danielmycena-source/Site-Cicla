@@ -1,56 +1,73 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ImpactMetricsSection } from './components/ImpactMetricsSection';
-import { ParaPrefeiturasSection } from './components/ParaPrefeiturasSection';
-import { ParaEmpresasSection } from './components/ParaEmpresasSection';
-import { ParaCooperativasSection } from './components/ParaCooperativasSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
+import { SolutionsSection } from './components/SolutionsSection';
+import { TargetAudiencesSection } from './components/TargetAudiencesSection';
 import { ExperienciasSection } from './components/ExperienciasSection';
+import { MetodologiaSection } from './components/MetodologiaSection';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
+import { AudienceProfile } from './types/cicla';
+import { captureUtmParams } from './utils/tracking';
 
 export default function App() {
+  const [selectedProfile, setSelectedProfile] =
+    useState<AudienceProfile>('prefeitura');
+  const [selectedChallengeHint, setSelectedChallengeHint] = useState<string>('');
+
+  useEffect(() => {
+    captureUtmParams();
+  }, []);
+
+  const handleSelectSolutionForForm = (
+    profile: AudienceProfile,
+    solutionTitle: string
+  ) => {
+    setSelectedProfile(profile);
+    setSelectedChallengeHint(solutionTitle);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#575756] selection:bg-[#9AC31C] selection:text-[#311853]">
-      {/* Navegação Superior Fixa com segmentação e CTA */}
       <Navbar />
 
       <main className="flex-grow">
-        {/* 1. Home: Headline Forte + 3 Cards de Entrada + Formulário Curto Integrado */}
+        {/* 1. Proposta de valor */}
         <Hero />
 
-        {/* 1.1 Números de Impacto e Prova Social Imediata */}
+        {/* 2. Credenciais resumidas */}
         <ImpactMetricsSection />
 
-        {/* 2. Para Prefeituras: Diagnóstico Territorial, Coleta Seletiva, PNRS, Estudo de Caso */}
-        <ParaPrefeiturasSection />
+        {/* 3. Soluções contratáveis */}
+        <SolutionsSection
+          onSelectSolutionForForm={handleSelectSolutionForForm}
+        />
 
-        {/* 3. Para Empresas: Logística Reversa, Parcerias com Cooperativas, Relatório de Impacto */}
-        <ParaEmpresasSection />
+        {/* 4. Para quem trabalhamos */}
+        <TargetAudiencesSection />
 
-        {/* 4. Para Cooperativas: Gestão Administrativa, Acesso Direto ao Mercado, Capacitação */}
-        <ParaCooperativasSection />
-
-        {/* Provas Sociais & Depoimentos Reais / Segmentados */}
-        <TestimonialsSection />
-
-        {/* Estudos de Caso & Experiências Documentadas */}
+        {/* 5. Cases e resultados */}
         <ExperienciasSection />
 
-        {/* 5. Sobre: Daniel Carvalho, História da Cicla, Missão, Visão e Valores */}
+        {/* 6. Metodologia da Cicla */}
+        <MetodologiaSection />
+
+        {/* 7. Sobre Daniel Carvalho e a trajetória da Cicla */}
         <AboutSection />
 
-        {/* 6. Contato: Formulário Detalhado + WhatsApp + E-mail + Mapa/Sede */}
-        <ContactSection />
+        {/* 8. Conversa inicial de avaliação & 9. Contatos */}
+        <ContactSection
+          selectedProfile={selectedProfile}
+          selectedChallengeHint={selectedChallengeHint}
+        />
       </main>
 
-      {/* Rodapé com Identidade, Navegação e Créditos */}
+      {/* 9. Rodapé */}
       <Footer />
 
-      {/* Botão de WhatsApp Flutuante com Pulso e Tooltip */}
       <FloatingWhatsAppButton />
     </div>
   );

@@ -1,79 +1,70 @@
 import React from 'react';
-import { impactNumbers, brandPalette } from '../data/ciclaReformedData';
-import { Scale, Building, Users, TrendingUp } from 'lucide-react';
+import { credentialMetrics, brandPalette } from '../data/ciclaReformedData';
+import { Calendar, Award, Users, MapPin } from 'lucide-react';
 
 export const ImpactMetricsSection: React.FC = () => {
   return (
-    <section className="relative -mt-8 z-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <section
+      id="credenciais"
+      aria-label="Credenciais resumidas da Cicla"
+      className="relative -mt-8 z-20 max-w-7xl mx-auto px-4 sm:px-6"
+    >
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-10">
-        <div className="text-center max-w-xl mx-auto mb-8">
+        <div className="text-center max-w-2xl mx-auto mb-8">
           <span className="text-[11px] uppercase tracking-widest font-extrabold text-[#311853] bg-[#9AC31C]/20 px-3 py-1 rounded-full">
-            Impacto Real & Mensurável
+            Trajetória & Alcance
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold text-[#311853] mt-2">
-            Números que comprovam a força da articulação
+            Experiência consolidada em campo desde 2003 e atuação institucional desde 2011
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Resultados consolidados em campo através da união entre técnica, poder público e cooperativas.
-          </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
-          {impactNumbers.map((item, index) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 divide-y sm:divide-y-0 lg:divide-x divide-slate-100">
+          {credentialMetrics.map((item, index) => {
             const Icon =
-              item.iconName === 'Scale'
-                ? Scale
-                : item.iconName === 'Building'
-                ? Building
+              item.iconName === 'Award'
+                ? Award
+                : item.iconName === 'Calendar'
+                ? Calendar
                 : item.iconName === 'Users'
                 ? Users
-                : TrendingUp;
+                : MapPin;
 
             const iconColors = [
-              brandPalette.green,
+              brandPalette.purple,
               brandPalette.cyan,
               brandPalette.pink,
-              brandPalette.purple,
+              brandPalette.green,
             ];
 
             return (
               <div
                 key={item.id}
                 className={`flex flex-col items-center text-center px-3 ${
-                  index > 0 ? 'pt-6 lg:pt-0' : ''
+                  index > 0 ? 'pt-6 sm:pt-0' : ''
                 }`}
               >
                 <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center mb-3 shadow-sm"
+                  className="w-11 h-11 rounded-2xl flex items-center justify-center mb-3 shadow-xs"
                   style={{
-                    backgroundColor: `${iconColors[index % iconColors.length]}18`,
-                    color: iconColors[index % iconColors.length],
+                    backgroundColor: `${iconColors[index % iconColors.length]}15`,
+                    color: iconColors[index % iconColors.length] === brandPalette.green ? brandPalette.purple : iconColors[index % iconColors.length],
                   }}
                 >
-                  <Icon className="w-6 h-6" />
+                  <Icon className="w-5 h-5" />
                 </div>
 
-                {/* Valor numérico em destaque */}
-                <div className="flex items-center gap-1">
-                  <span className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#311853] tracking-tight">
-                    {item.value}
-                  </span>
-                </div>
+                <span className="text-2xl sm:text-3xl font-extrabold text-[#311853] tracking-tight">
+                  {item.value}
+                </span>
 
                 <span className="text-sm font-bold text-slate-900 mt-1">
                   {item.label}
                 </span>
 
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed max-w-[200px]">
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed max-w-[230px]">
                   {item.sublabel}
                 </p>
-
-                {/* Comentário visual de placeholder para clareza da documentação */}
-                {item.isPlaceholder && (
-                  <span className="mt-2 text-[10px] text-slate-400 font-mono">
-                    {/* PLACEHOLDER: indicador de métrica expansível */}
-                  </span>
-                )}
               </div>
             );
           })}
