@@ -16,11 +16,11 @@ export const contactData = {
   phoneDisplay: '(11) 97034-0808',
   address: 'São Paulo, SP · Atuação em todo o Brasil',
   defaultWhatsappMessage:
-    'Olá, Daniel. Conheci a Cicla pelo site e gostaria de agendar uma conversa inicial de avaliação.',
+    'Olá, Daniel. Conheci a Cicla pelo site e gostaria de solicitar uma conversa inicial.',
   whatsappUrl:
-    'https://wa.me/5511970340808?text=Ol%C3%A1%2C%20Daniel.%20Conheci%20a%20Cicla%20pelo%20site%20e%20gostaria%20de%20agendar%20uma%20conversa%20inicial%20de%20avalia%C3%A7%C3%A3o.',
+    'https://wa.me/5511970340808?text=Ol%C3%A1%2C%20Daniel.%20Conheci%20a%20Cicla%20pelo%20site%20e%20gostaria%20de%20solicitar%20uma%20conversa%20inicial.',
   emailUrl:
-    'mailto:daniel@ciclabrasil.com.br?subject=Conversa%20Inicial%20de%20Avalia%C3%A7%C3%A3o%20-%20Cicla',
+    'mailto:daniel@ciclabrasil.com.br?subject=Solicita%C3%A7%C3%A3o%20de%20Conversa%20Inicial%20-%20Cicla',
   phoneUrl: 'tel:+5511970340808',
   linkedinDanielUrl: 'https://www.linkedin.com/in/daniel-cicla',
   linkedinCompanyUrl: 'https://www.linkedin.com/company/cicla-brasil/',
@@ -61,7 +61,7 @@ export const credentialMetrics: CredentialMetric[] = [
     id: 'fundacao-cicla',
     value: 'Jan. 2011',
     label: 'Cicla Fundada',
-    sublabel: 'Consultoria especializada em coleta seletiva municipal, cooperativas e investimento social',
+    sublabel: 'Consultoria especializada em coleta seletiva municipal, organizações de catadores e investimento social',
     iconName: 'Calendar',
   },
   {
@@ -93,7 +93,7 @@ export const contractableSolutions: ContractableSolution[] = [
       'Custos elevados na gestão de resíduos sólidos',
       'Rotas ineficientes e sem planejamento',
       'Destinação inadequada dos resíduos recicláveis',
-      'Dificuldades de integração das cooperativas ao sistema municipal',
+      'Dificuldades de integração das organizações de catadores ao sistema municipal',
     ],
     deliverables: [
       'Diagnóstico territorial e operacional',
@@ -112,12 +112,12 @@ export const contractableSolutions: ContractableSolution[] = [
   {
     id: 'contratacao-municipal',
     number: 'Solução 2',
-    title: 'Plano para Contratação Municipal de Cooperativas',
-    targetAudience: 'Prefeituras, consórcios públicos e cooperativas',
+    title: 'Plano para Contratação Municipal de Cooperativas de Catadores',
+    targetAudience: 'Prefeituras, consórcios públicos e organizações de catadores',
     accentColor: brandPalette.purple,
     bgTint: '#F6F4FA',
     problemsSolved: [
-      'Cooperativas prestando serviços sem remuneração adequada',
+      'Organizações de catadores prestando serviços sem remuneração adequada',
       'Ausência de precificação dos serviços ambientais',
       'Planos de trabalho incompletos e contratações frágeis',
       'Dependência exclusiva da venda dos materiais recicláveis',
@@ -130,17 +130,17 @@ export const contractableSolutions: ContractableSolution[] = [
       'Dimensionamento de equipes, veículos e equipamentos',
       'Definição de metas e indicadores de desempenho',
       'Elaboração de plano de trabalho completo',
-      'Apoio técnico à estruturação da contratação e remuneração de cooperativas',
+      'Apoio técnico à estruturação da contratação e remuneração de cooperativas de catadores',
     ],
-    ctaText: 'Quero estruturar a contratação de cooperativas',
+    ctaText: 'Quero estruturar a contratação de cooperativas de catadores',
     whatsappMessage:
-      'Olá, Daniel. Conheci a Cicla pelo site e gostaria de conversar sobre a elaboração de um plano para contratação e remuneração de cooperativas.',
+      'Olá, Daniel. Conheci a Cicla pelo site e gostaria de conversar sobre a elaboração de um plano para contratação e remuneração de cooperativas de catadores.',
     preselectedProfile: 'prefeitura',
   },
   {
     id: 'desenvolvimento-cooperativas',
     number: 'Solução 3',
-    title: 'Programa de Desenvolvimento de Cooperativas',
+    title: 'Programa de Desenvolvimento de Organizações de Catadores',
     targetAudience: 'Empresas, institutos, fundações e organizações financiadoras',
     accentColor: brandPalette.pink,
     bgTint: '#FFF6FA',
@@ -148,15 +148,15 @@ export const contractableSolutions: ContractableSolution[] = [
       'Investimentos isolados sem continuidade',
       'Doações de equipamentos sem acompanhamento técnico',
       'Baixa capacidade de gestão administrativa e financeira',
-      'Problemas de governança interna nas organizações',
+      'Problemas de governança interna nas organizações de catadores',
       'Baixa produtividade nos galpões de triagem',
       'Dificuldade para demonstrar resultados sociais e produtivos',
     ],
     deliverables: [
-      'Diagnóstico institucional e operacional de cooperativas',
+      'Diagnóstico institucional e operacional de organizações de catadores',
       'Plano estruturado de desenvolvimento organizacional',
       'Consultorias técnicas especializadas em campo',
-      'Formação e capacitação de lideranças e cooperados',
+      'Formação e capacitação de lideranças e catadores',
       'Melhoria da produção, gestão, governança e segurança do trabalho',
       'Acompanhamento periódico de indicadores',
       'Relatórios consolidados sobre resultados e evolução',
@@ -169,13 +169,13 @@ export const contractableSolutions: ContractableSolution[] = [
   {
     id: 'monitoramento-investimentos',
     number: 'Solução 4',
-    title: 'Monitoramento de Investimentos Sociais em Cooperativas',
+    title: 'Monitoramento de Investimentos Sociais em Organizações de Catadores',
     targetAudience:
       'Empresas, institutos empresariais, fundações e organizações financiadoras',
     accentColor: brandPalette.green,
     bgTint: '#F8FBEF',
     problemsSolved: [
-      'Dificuldade para acompanhar projetos desenvolvidos em várias cooperativas',
+      'Dificuldade para acompanhar projetos desenvolvidos em várias organizações de catadores',
       'Ausência de informações padronizadas entre organizações apoiadas',
       'Falta de indicadores sociais, institucionais e produtivos',
       'Pouca clareza sobre os resultados dos investimentos sociais realizados',
@@ -192,7 +192,7 @@ export const contractableSolutions: ContractableSolution[] = [
     ],
     ctaText: 'Quero acompanhar os resultados do investimento',
     whatsappMessage:
-      'Olá, Daniel. Conheci a Cicla pelo site e gostaria de conversar sobre o monitoramento de resultados de investimentos sociais em cooperativas.',
+      'Olá, Daniel. Conheci a Cicla pelo site e gostaria de conversar sobre o monitoramento de resultados de investimentos sociais em organizações de catadores.',
     preselectedProfile: 'instituto',
   },
 ];
@@ -203,7 +203,7 @@ export const targetAudiences: TargetAudienceCard[] = [
     title: 'Prefeituras e Consórcios Públicos',
     subtitle: 'Secretarias de Meio Ambiente, Limpeza Urbana e Planejamento',
     description:
-      'Estruturamos programas municipais de coleta seletiva, diagnósticos territoriais e planos de contratação e remuneração de cooperativas alinhados à gestão de resíduos sólidos.',
+      'Estruturamos programas municipais de coleta seletiva, diagnósticos territoriais e planos de contratação e remuneração de cooperativas de catadores alinhados à gestão de resíduos sólidos.',
     accentColor: brandPalette.cyan,
     iconName: 'Building2',
     relatedSolutions: 'Soluções 1 e 2',
@@ -213,7 +213,7 @@ export const targetAudiences: TargetAudienceCard[] = [
     title: 'Empresas, Institutos e Fundações Empresariais',
     subtitle: 'Investimento Social Privado & Programas Socioambientais',
     description:
-      'Transformamos investimentos socioambientais em programas estruturantes de desenvolvimento de cooperativas, com acompanhamento técnico, indicadores padronizados e resultados mensuráveis.',
+      'Transformamos investimentos socioambientais em programas estruturantes de desenvolvimento de organizações de catadores, com acompanhamento técnico, indicadores padronizados e resultados mensuráveis.',
     accentColor: brandPalette.pink,
     iconName: 'Factory',
     relatedSolutions: 'Soluções 3 e 4',
@@ -254,7 +254,7 @@ export const caseStudies: CaseStudy[] = [
     projectScale: 'Mais de 300 organizações de catadores acompanhadas em todo o Brasil.',
     achievedResults:
       'Consolidação de base histórica e relatórios técnicos consistentes que evidenciaram a evolução institucional, produtiva e de renda das organizações apoiadas ao longo do programa.',
-    relatedSolutions: ['Solução 3 — Desenvolvimento de Cooperativas', 'Solução 4 — Monitoramento de Investimentos'],
+    relatedSolutions: ['Solução 3 — Desenvolvimento de Organizações de Catadores', 'Solução 4 — Monitoramento de Investimentos'],
   },
   {
     id: 'case-sp-coopera',
@@ -265,11 +265,11 @@ export const caseStudies: CaseStudy[] = [
     contextAndProblem:
       'Desafio de ampliar a participação formal de cooperativas de catadores no programa municipal de coleta seletiva e fortalecer a estrutura administrativa e operacional das organizações para atender às exigências públicas.',
     actionPerformed:
-      'Atuação técnica da Cicla no desenvolvimento institucional das cooperativas participantes e no suporte à organização das condições necessárias para a ampliação de parcerias com o município.',
-    projectScale: 'Ampliação da rede de cooperativas participantes na maior metrópole do país.',
+      'Atuação técnica da Cicla no desenvolvimento institucional das cooperativas de catadores participantes e no suporte à organização das condições necessárias para a ampliação de parcerias com o município.',
+    projectScale: 'Ampliação da rede de organizações de catadores participantes na maior metrópole do país.',
     achievedResults:
-      'Contribuição direta para o desenvolvimento organizacional das cooperativas e para o aumento do número de organizações integradas e conveniadas ao programa municipal.',
-    relatedSolutions: ['Solução 1 — Coleta Seletiva Municipal', 'Solução 2 — Contratação de Cooperativas'],
+      'Contribuição direta para o desenvolvimento organizacional das cooperativas de catadores e para o aumento do número de organizações integradas e conveniadas ao programa municipal.',
+    relatedSolutions: ['Solução 1 — Coleta Seletiva Municipal', 'Solução 2 — Contratação de Cooperativas de Catadores'],
   },
   {
     id: 'case-curitiba-ecocidadao',
@@ -284,7 +284,7 @@ export const caseStudies: CaseStudy[] = [
     projectScale: 'Programa municipal estruturante na capital paranaense, reconhecido nacionalmente.',
     achievedResults:
       'Estruturação de um modelo pioneiro no Brasil de inclusão de organizações de catadores na coleta seletiva municipal, consolidando referências metodológicas aplicadas posteriormente pela Cicla.',
-    relatedSolutions: ['Solução 1 — Coleta Seletiva Municipal', 'Solução 2 — Contratação de Cooperativas'],
+    relatedSolutions: ['Solução 1 — Coleta Seletiva Municipal', 'Solução 2 — Contratação de Cooperativas de Catadores'],
   },
 ];
 
@@ -342,7 +342,7 @@ export const valoresMarcaCicla: ValorMarcaCicla[] = [
     number: '04',
     title: 'Articulação',
     description:
-      'Conexão prática entre empresas, poder público e cooperativas com objetivos claros e resultados compartilhados.',
+      'Conexão prática entre empresas, poder público e organizações de catadores com objetivos claros e resultados compartilhados.',
     accentColor: brandPalette.purple,
     ods: {
       number: 17,

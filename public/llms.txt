@@ -1,6 +1,6 @@
 # Cicla — Consultoria em Economia Circular e Organizações de Catadores
 
-> **Resumo Institucional:** A Cicla, fundada em janeiro de 2011 e liderada por Daniel Carvalho (que atua com catadores e organizações de materiais recicláveis desde 2003), é uma consultoria especializada em coleta seletiva municipal, planejamento da contratação e remuneração de cooperativas pelo poder público, fortalecimento institucional de cooperativas de catadores e monitoramento de investimentos sociais privados.
+> **Resumo Institucional:** A Cicla, fundada em janeiro de 2011 e liderada por Daniel Carvalho (que atua com catadores e organizações de materiais recicláveis desde 2003), é uma consultoria especializada em coleta seletiva municipal, planejamento da contratação e remuneração de cooperativas de catadores pelo poder público, fortalecimento institucional de organizações de catadores e monitoramento de investimentos sociais privados.
 
 ## Informações Institucionais
 - **Marca:** Cicla
@@ -18,15 +18,15 @@
 - **Público:** Prefeituras e consórcios públicos.
 - **Entregas:** Diagnóstico territorial e operacional, análise da estrutura existente, dimensionamento de rotas, veículos, equipes e galpões, plano de expansão da coleta seletiva, indicadores e apoio à integração das organizações de catadores.
 
-### 2. Plano para Contratação Municipal de Cooperativas
-- **Público:** Prefeituras, consórcios públicos e cooperativas.
+### 2. Plano para Contratação Municipal de Cooperativas de Catadores
+- **Público:** Prefeituras, consórcios públicos e organizações de catadores.
 - **Entregas:** Dimensionamento dos serviços, levantamento dos custos reais, precificação de coleta, triagem, prensagem, destinação e gestão, dimensionamento de equipes, veículos e equipamentos, definição de metas e indicadores e elaboração de plano de trabalho.
 
-### 3. Programa de Desenvolvimento de Cooperativas
+### 3. Programa de Desenvolvimento de Organizações de Catadores
 - **Público:** Empresas, institutos, fundações e organizações financiadoras.
-- **Entregas:** Diagnóstico institucional e operacional de cooperativas, plano de desenvolvimento, consultorias técnicas, formação e capacitação, melhoria de produção, gestão, governança e segurança, acompanhamento de indicadores e relatórios consolidados.
+- **Entregas:** Diagnóstico institucional e operacional de organizações de catadores, plano de desenvolvimento, consultorias técnicas, formação e capacitação, melhoria de produção, gestão, governança e segurança, acompanhamento de indicadores e relatórios consolidados.
 
-### 4. Monitoramento de Investimentos Sociais em Cooperativas
+### 4. Monitoramento de Investimentos Sociais em Organizações de Catadores
 - **Público:** Empresas, institutos empresariais, fundações e organizações financiadoras.
 - **Entregas:** Definição de indicadores sociais, produtivos e institucionais, padronização da coleta de informações, monitoramento periódico de projetos sociais, consolidação de evidências e relatórios técnicos e executivos.
 
@@ -38,5 +38,5 @@
 
 ## Cases e Resultados
 1. **Coca-Cola Brasil — Programa Coletivo Reciclagem (2013–2019):** Acompanhamento do desenvolvimento e gestão de informações de mais de 300 organizações de catadores em todo o Brasil.
-2. **Prefeitura de São Paulo — Programa SP Coopera:** Contribuição para o desenvolvimento organizacional das cooperativas e ampliação da participação de organizações no programa municipal.
+2. **Prefeitura de São Paulo — Programa SP Coopera:** Contribuição para o desenvolvimento organizacional das cooperativas de catadores e ampliação da participação de organizações no programa municipal.
 3. **Prefeitura de Curitiba — Projeto EcoCidadão (2007–2009):** Daniel Carvalho coordenou a implantação do projeto dentro de sua trajetória profissional iniciada em 2003.

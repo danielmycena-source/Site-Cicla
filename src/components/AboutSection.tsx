@@ -123,7 +123,7 @@ export const AboutSection: React.FC = () => {
             </p>
 
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-              Em <strong>janeiro de 2011</strong>, fundou a <strong>Cicla</strong>, consultoria especializada no desenvolvimento institucional de organizações de catadores, no planejamento de programas municipais de coleta seletiva e no monitoramento de investimentos sociais privados. Com atuação em projetos de abrangência nacional, a Cicla combina rigor técnico e capacidade de articulação entre empresas, poder público e cooperativas.
+              Em <strong>janeiro de 2011</strong>, fundou a <strong>Cicla</strong>, consultoria especializada no desenvolvimento institucional de organizações de catadores, no planejamento de programas municipais de coleta seletiva e no monitoramento de investimentos sociais privados. Com atuação em projetos de abrangência nacional, a Cicla combina rigor técnico e capacidade de articulação entre empresas, poder público e organizações de catadores.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
@@ -134,7 +134,7 @@ export const AboutSection: React.FC = () => {
                     Daniel Carvalho · Desde 2003
                   </h3>
                   <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                    Mais de duas décadas de experiência direta em coleta seletiva, gestão pública e cooperativas.
+                    Mais de duas décadas de experiência direta em coleta seletiva, gestão pública e organizações de catadores.
                   </p>
                 </div>
               </div>

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { brandPalette, contactData } from '../data/ciclaReformedData';
-import { AudienceProfile } from '../types/cicla';
 import { QuickDiagnosisForm } from './QuickDiagnosisForm';
 import { buildWhatsAppUrl, trackConversion } from '../utils/tracking';
 import {
@@ -16,13 +15,13 @@ import {
 } from 'lucide-react';
 
 interface ContactSectionProps {
-  selectedProfile: AudienceProfile;
-  selectedChallengeHint: string;
+  selectedSubject: string;
+  subjectSelectionKey: number;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
-  selectedProfile,
-  selectedChallengeHint,
+  selectedSubject,
+  subjectSelectionKey,
 }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
@@ -51,11 +50,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-white/90 text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-sm">
             <Calendar className="w-3.5 h-3.5 text-[#9AC31C]" />
-            <span>Agendamento & Contato Comercial</span>
+            <span>Contato Comercial</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-4">
-            Agende uma conversa inicial
+            Solicite uma conversa inicial
           </h2>
 
           <p className="text-sm sm:text-lg text-white/80 leading-relaxed">
@@ -101,9 +100,23 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     >
                       {contactData.phoneDisplay}
                     </a>
-                    <span className="text-xs text-white/65 block mt-0.5">
-                      Falar com Daniel pelo WhatsApp
-                    </span>
+                    <a
+                      href={buildWhatsAppUrl(
+                        contactData.defaultWhatsappMessage,
+                        'secao-contato-label'
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackConversion('whatsapp_click', {
+                          source: 'contact-card-link',
+                          solution: 'conversa-inicial',
+                        })
+                      }
+                      className="text-xs text-white/80 hover:text-[#9AC31C] inline-block mt-0.5 transition-colors"
+                    >
+                      Falar no WhatsApp
+                    </a>
                   </div>
                 </div>
 
@@ -227,7 +240,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     Daniel Carvalho
                   </strong>
                   <p className="text-white/70">
-                    Consultoria em coleta seletiva e cooperativas desde 2003
+                    Consultoria em coleta seletiva e organizações de catadores desde 2003
                   </p>
                 </div>
               </div>
@@ -245,11 +258,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
           </div>
 
-          {/* Formulário Conversa Inicial de Avaliação */}
+          {/* Formulário Solicite uma Conversa Inicial */}
           <div className="lg:col-span-7">
             <QuickDiagnosisForm
-              initialPerfil={selectedProfile}
-              initialDesafioHint={selectedChallengeHint}
+              selectedSubject={selectedSubject}
+              subjectSelectionKey={subjectSelectionKey}
               sourceContext="conversa-inicial"
             />
           </div>

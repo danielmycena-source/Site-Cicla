@@ -1,6 +1,5 @@
 import React from 'react';
 import { contractableSolutions } from '../data/ciclaReformedData';
-import { AudienceProfile } from '../types/cicla';
 import { buildWhatsAppUrl, trackConversion } from '../utils/tracking';
 import {
   CheckCircle2,
@@ -11,7 +10,7 @@ import {
 } from 'lucide-react';
 
 interface SolutionsSectionProps {
-  onSelectSolutionForForm?: (profile: AudienceProfile, solutionTitle: string) => void;
+  onSelectSolutionForForm?: (solutionTitle: string) => void;
 }
 
 export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
@@ -140,9 +139,34 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                   )}
                 </div>
 
-                {/* CTAs da Solução */}
+                {/* CTAs da Solução: levam ao formulário com assunto preenchido + Falar no WhatsApp ao lado */}
                 <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                   <a
+                    id={`cta-solucao-${solution.id}`}
+                    href="#conversa-inicial"
+                    onClick={() => {
+                      trackConversion('solution_cta_click', {
+                        solution: solution.id,
+                        channel: 'evaluation-form',
+                      });
+                      onSelectSolutionForForm?.(solution.title);
+                    }}
+                    className="flex-1 inline-flex items-center justify-center gap-2 font-extrabold text-xs sm:text-sm px-4 py-3.5 rounded-xl shadow-sm transition-all hover:opacity-95 active:scale-[0.99] text-center"
+                    style={{
+                      backgroundColor:
+                        solution.accentColor === '#9AC31C'
+                          ? '#9AC31C'
+                          : solution.accentColor,
+                      color:
+                        solution.accentColor === '#9AC31C' ? '#311853' : '#FFFFFF',
+                    }}
+                  >
+                    <Calendar className="w-4 h-4 shrink-0" />
+                    <span>{solution.ctaText}</span>
+                  </a>
+
+                  <a
+                    id={`whatsapp-solucao-${solution.id}`}
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -156,39 +180,11 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                         solution: solution.id,
                       });
                     }}
-                    className="flex-1 inline-flex items-center justify-center gap-2 font-extrabold text-xs sm:text-sm px-4 py-3.5 rounded-xl shadow-sm transition-all hover:opacity-95 active:scale-[0.99] text-center"
-                    style={{
-                      backgroundColor:
-                        solution.accentColor === '#9AC31C'
-                          ? '#9AC31C'
-                          : solution.accentColor,
-                      color:
-                        solution.accentColor === '#9AC31C' ? '#311853' : '#FFFFFF',
-                    }}
+                    className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#311853] hover:bg-slate-100 px-3.5 py-3.5 rounded-xl border border-slate-200 transition-colors shrink-0"
                   >
-                    <MessageCircle className="w-4 h-4 fill-current shrink-0" />
-                    <span>{solution.ctaText}</span>
+                    <MessageCircle className="w-3.5 h-3.5 text-[#311853]" />
+                    <span>Falar no WhatsApp</span>
                   </a>
-
-                  {onSelectSolutionForForm && (
-                    <a
-                      href="#conversa-inicial"
-                      onClick={() => {
-                        trackConversion('solution_cta_click', {
-                          solution: solution.id,
-                          channel: 'evaluation-form',
-                        });
-                        onSelectSolutionForForm(
-                          solution.preselectedProfile,
-                          solution.title
-                        );
-                      }}
-                      className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#311853] hover:bg-slate-100 px-3.5 py-3.5 rounded-xl border border-slate-200 transition-colors shrink-0"
-                    >
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>Agendar no formulário</span>
-                    </a>
-                  )}
                 </div>
               </article>
             );

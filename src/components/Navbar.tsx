@@ -25,9 +25,9 @@ export const Navbar: React.FC = () => {
     { label: 'Contato', href: '#contato' },
   ];
 
-  const handleMobileWhatsAppClick = () => {
+  const handleWhatsAppClick = (source: string) => {
     trackConversion('whatsapp_click', {
-      source: 'navbar-mobile',
+      source,
       solution: 'conversa-inicial',
     });
   };
@@ -41,24 +41,24 @@ export const Navbar: React.FC = () => {
           : 'bg-[#311853] py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
         <a
           href="#inicio"
           id="nav-logo-link"
           className="flex items-center gap-2 group transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9AC31C] rounded-lg p-1 shrink-0"
           aria-label="Cicla - Página inicial"
         >
-          <CiclaLogo variant="on-dark" height={36} />
+          <CiclaLogo variant="on-dark" height={34} />
           <span className="sr-only">Cicla</span>
         </a>
 
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Navegação principal">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5" aria-label="Navegação principal">
           {navLinks.map((link) => (
             <a
               key={link.href}
               id={`nav-link-${link.href.replace('#', '')}`}
               href={link.href}
-              className="text-white/85 hover:text-white font-semibold text-sm transition-colors py-1 relative group whitespace-nowrap"
+              className="text-white/85 hover:text-white font-semibold text-xs xl:text-sm transition-colors py-1 relative group whitespace-nowrap"
             >
               <span>{link.label}</span>
               <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#9AC31C] transition-all group-hover:w-full" />
@@ -66,13 +66,13 @@ export const Navbar: React.FC = () => {
           ))}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+        <div className="hidden sm:flex items-center gap-2 shrink-0">
           <a
             id="nav-linkedin-link"
             href={contactData.linkedinCompanyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+            className="hidden xl:inline-flex p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
             title="Página da Cicla no LinkedIn"
             aria-label="Página da Cicla no LinkedIn"
           >
@@ -82,10 +82,22 @@ export const Navbar: React.FC = () => {
           <a
             id="nav-cta-conversa"
             href="#conversa-inicial"
-            className="inline-flex items-center gap-2 bg-[#9AC31C] hover:bg-[#86aa18] text-[#311853] font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 bg-[#9AC31C] hover:bg-[#86aa18] text-[#311853] font-extrabold text-xs xl:text-sm px-3.5 xl:px-4 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 whitespace-nowrap"
           >
-            <Calendar className="w-4 h-4 text-[#311853]" />
-            <span>Agende uma conversa inicial</span>
+            <Calendar className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#311853] shrink-0" />
+            <span>Solicite uma conversa inicial</span>
+          </a>
+
+          <a
+            id="nav-cta-whatsapp"
+            href={buildWhatsAppUrl(contactData.defaultWhatsappMessage, 'navbar')}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => handleWhatsAppClick('navbar')}
+            className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs xl:text-sm px-3.5 py-2.5 rounded-full border border-white/20 transition-all whitespace-nowrap"
+          >
+            <MessageCircle className="w-3.5 h-3.5 xl:w-4 xl:h-4 text-[#9AC31C] shrink-0" />
+            <span>Falar no WhatsApp</span>
           </a>
         </div>
 
@@ -120,23 +132,28 @@ export const Navbar: React.FC = () => {
 
             <div className="pt-3 mt-2 border-t border-white/10 flex flex-col gap-2">
               <a
+                id="mobile-cta-conversa"
                 href="#conversa-inicial"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full flex items-center justify-center gap-2 bg-[#9AC31C] text-[#311853] font-bold text-sm py-3 rounded-xl shadow text-center"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Agende uma conversa inicial</span>
+                <span>Solicite uma conversa inicial</span>
               </a>
 
               <a
+                id="mobile-cta-whatsapp"
                 href={buildWhatsAppUrl(contactData.defaultWhatsappMessage, 'navbar-mobile')}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={handleMobileWhatsAppClick}
-                className="w-full flex items-center justify-center gap-2 bg-white/10 text-white font-semibold text-xs py-2.5 rounded-xl border border-white/10"
+                onClick={() => {
+                  handleWhatsAppClick('navbar-mobile');
+                  setMobileMenuOpen(false);
+                }}
+                className="w-full flex items-center justify-center gap-2 bg-white/10 text-white font-semibold text-sm py-3 rounded-xl border border-white/15"
               >
                 <MessageCircle className="w-4 h-4 text-[#9AC31C]" />
-                <span>Falar com Daniel pelo WhatsApp</span>
+                <span>Falar no WhatsApp</span>
               </a>
             </div>
           </nav>

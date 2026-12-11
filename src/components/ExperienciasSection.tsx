@@ -179,10 +179,10 @@ export const ExperienciasSection: React.FC = () => {
         <div className="bg-[#311853] text-white rounded-3xl p-7 sm:p-9 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10">
           <div className="max-w-2xl">
             <h3 className="text-xl sm:text-2xl font-bold mb-2">
-              Quer aplicar essa experiência na sua prefeitura, empresa ou cooperativa?
+              Quer aplicar essa experiência na sua prefeitura, empresa ou organização de catadores?
             </h3>
             <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-              Converse diretamente com Daniel Carvalho para avaliar o contexto da sua cidade ou programa de desenvolvimento de cooperativas.
+              Converse diretamente com Daniel Carvalho para avaliar o contexto da sua cidade ou programa de desenvolvimento de organizações de catadores.
             </p>
           </div>
 

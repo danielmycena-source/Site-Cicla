@@ -87,9 +87,10 @@ export interface ValorMarcaCicla {
 export interface EvaluationFormData {
   nome: string;
   organizacao: string;
-  perfil: AudienceProfile;
+  perfil: AudienceProfile | '';
   email: string;
   whatsapp: string;
+  assunto: string;
   principalDesafio: string;
   consentimentoDados: boolean;
 }

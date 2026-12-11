@@ -21,7 +21,7 @@ export const Footer: React.FC = () => {
               <CiclaLogo variant="on-dark" height={38} />
             </a>
             <p className="text-xs sm:text-sm text-white/75 max-w-sm leading-relaxed">
-              Cicla, fundada em janeiro de 2011. Consultoria especializada em estruturação de coleta seletiva municipal, contratação de cooperativas, fortalecimento institucional e monitoramento de investimentos sociais.
+              Cicla, fundada em janeiro de 2011. Consultoria especializada em estruturação de coleta seletiva municipal, contratação de cooperativas de catadores, fortalecimento institucional e monitoramento de investimentos sociais.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-2">

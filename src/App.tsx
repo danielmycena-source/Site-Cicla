@@ -10,24 +10,19 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
-import { AudienceProfile } from './types/cicla';
 import { captureUtmParams } from './utils/tracking';
 
 export default function App() {
-  const [selectedProfile, setSelectedProfile] =
-    useState<AudienceProfile>('prefeitura');
-  const [selectedChallengeHint, setSelectedChallengeHint] = useState<string>('');
+  const [selectedSubject, setSelectedSubject] = useState<string>('');
+  const [subjectSelectionKey, setSubjectSelectionKey] = useState<number>(0);
 
   useEffect(() => {
     captureUtmParams();
   }, []);
 
-  const handleSelectSolutionForForm = (
-    profile: AudienceProfile,
-    solutionTitle: string
-  ) => {
-    setSelectedProfile(profile);
-    setSelectedChallengeHint(solutionTitle);
+  const handleSelectSolutionForForm = (solutionTitle: string) => {
+    setSelectedSubject(solutionTitle);
+    setSubjectSelectionKey((prev) => prev + 1);
   };
 
   return (
@@ -58,10 +53,10 @@ export default function App() {
         {/* 7. Sobre Daniel Carvalho e a trajetória da Cicla */}
         <AboutSection />
 
-        {/* 8. Conversa inicial de avaliação & 9. Contatos */}
+        {/* 8. Conversa inicial & 9. Contatos */}
         <ContactSection
-          selectedProfile={selectedProfile}
-          selectedChallengeHint={selectedChallengeHint}
+          selectedSubject={selectedSubject}
+          subjectSelectionKey={subjectSelectionKey}
         />
       </main>
 
