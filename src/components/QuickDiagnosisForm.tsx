@@ -35,13 +35,16 @@ const PROFILE_OPTIONS: { value: AudienceProfile; label: string }[] = [
   { value: 'outro', label: 'Outro' },
 ];
 
-const WEB3FORMS_ACCESS_KEY = (
-  import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || ''
-).trim();
-const CUSTOM_FORM_ENDPOINT = (
+const WEB3FORMS_ACCESS_KEY = 'ea0f2fcf-3d0f-4d6c-bd6a-ffaa021c232d';
+const RAW_CUSTOM_ENDPOINT = (
   import.meta.env.VITE_CONTACT_FORM_ENDPOINT || ''
 ).trim();
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${contactData.email}`;
+// Só usa endpoint customizado se for uma URL válida (ignora HTML colado por engano)
+const CUSTOM_FORM_ENDPOINT =
+  /^https?:\/\/\S+$/i.test(RAW_CUSTOM_ENDPOINT) &&
+  !/api\.web3forms\.com/i.test(RAW_CUSTOM_ENDPOINT)
+    ? RAW_CUSTOM_ENDPOINT
+    : '';
 
 export const QuickDiagnosisForm: React.FC<QuickDiagnosisFormProps> = ({
   selectedSubject = '',
@@ -205,31 +208,10 @@ export const QuickDiagnosisForm: React.FC<QuickDiagnosisFormProps> = ({
     const timeoutId = window.setTimeout(() => controller.abort(), 30000);
 
     try {
-      let endpoint = FORMSUBMIT_ENDPOINT;
-      let payload: Record<string, string | boolean>;
+      let response: Response;
 
-      if (WEB3FORMS_ACCESS_KEY) {
-        endpoint = 'https://api.web3forms.com/submit';
-        payload = {
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: subjectLine,
-          from_name: `${formData.nome.trim()} (${formData.organizacao.trim()})`,
-          name: formData.nome.trim(),
-          organizacao: formData.organizacao.trim(),
-          assunto: assuntoTrimmed || 'Conversa inicial',
-          perfil: profileLabel || 'Não informado',
-          whatsapp: whatsappTrimmed || 'Não informado',
-          desafio: desafioTrimmed || 'Não informado',
-          origem: `${sourceContext} (${formatUtmSummary(utms)})`,
-          message: formattedMessage,
-        };
-        if (emailTrimmed) {
-          payload.email = emailTrimmed;
-          payload.replyto = emailTrimmed;
-        }
-      } else if (CUSTOM_FORM_ENDPOINT) {
-        endpoint = CUSTOM_FORM_ENDPOINT;
-        payload = {
+      if (CUSTOM_FORM_ENDPOINT) {
+        const customPayload: Record<string, string> = {
           nome: formData.nome.trim(),
           organizacao: formData.organizacao.trim(),
           assunto: assuntoTrimmed || 'Conversa inicial',
@@ -240,39 +222,49 @@ export const QuickDiagnosisForm: React.FC<QuickDiagnosisFormProps> = ({
           _subject: subjectLine,
         };
         if (emailTrimmed) {
-          payload.email = emailTrimmed;
-          payload._replyto = emailTrimmed;
+          customPayload.email = emailTrimmed;
+          customPayload._replyto = emailTrimmed;
         }
+        response = await fetch(CUSTOM_FORM_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(customPayload),
+          signal: controller.signal,
+        });
       } else {
-        // FormSubmit AJAX fallback: omitir campo email quando vazio evita erro de validação de e-mail
-        payload = {
-          name: formData.nome.trim(),
-          organizacao: formData.organizacao.trim(),
-          assunto: assuntoTrimmed || 'Conversa inicial',
-          perfil: profileLabel || 'Não informado',
-          whatsapp: whatsappTrimmed || 'Não informado',
-          desafio: desafioTrimmed || 'Não informado',
-          origem: `${sourceContext} (${formatUtmSummary(utms)})`,
-          message: formattedMessage,
-          _subject: subjectLine,
-          _template: 'table',
-          _captcha: 'false',
-        };
+        // Envio via FormData evita preflight CORS OPTIONS e omite e-mail/botcheck quando vazios
+        const body = new FormData();
+        body.append('access_key', WEB3FORMS_ACCESS_KEY);
+        body.append('subject', subjectLine);
+        body.append(
+          'from_name',
+          `${formData.nome.trim()} (${formData.organizacao.trim()})`
+        );
+        body.append('name', formData.nome.trim());
+        body.append('organizacao', formData.organizacao.trim());
+        body.append('assunto', assuntoTrimmed || 'Conversa inicial');
+        body.append('perfil', profileLabel || 'Não informado');
+        body.append('whatsapp', whatsappTrimmed || 'Não informado');
+        body.append('desafio', desafioTrimmed || 'Não informado');
+        body.append('origem', `${sourceContext} (${formatUtmSummary(utms)})`);
+        body.append('message', formattedMessage);
         if (emailTrimmed) {
-          payload.email = emailTrimmed;
-          payload._replyto = emailTrimmed;
+          body.append('email', emailTrimmed);
+          body.append('replyto', emailTrimmed);
         }
-      }
 
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal,
-      });
+        response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            Accept: 'application/json',
+          },
+          body,
+          signal: controller.signal,
+        });
+      }
 
       const data = await response.json().catch(() => null);
       const isRejected =
