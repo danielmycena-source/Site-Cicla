@@ -24,7 +24,7 @@ export const contactData = {
   phoneUrl: 'tel:+5511970340808',
   linkedinDanielUrl: 'https://www.linkedin.com/in/daniel-cicla',
   linkedinCompanyUrl: 'https://www.linkedin.com/company/cicla-brasil/',
-  photoUrl: './daniel-carvalho.jpg',
+  photoUrl: './daniel-carvalho.jpg?v=2',
 };
 
 export const brandPalette = {
